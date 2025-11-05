@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Evaluación - Astrobiología</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f0f0f0;
+            padding: 20px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, #1e3a8a, #7c3aed);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 8px 8px 0 0;
+            margin-bottom: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .form-header {
+                padding: 30px 20px;
+            }
+        }
+
+        .form-header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .form-header h1 {
+                font-size: 1.5em;
+            }
+        }
+
+        .form-header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .attempt-info {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-size: 0.95em;
+        }
+
+        .form-section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+        }
+
+        @media (max-width: 768px) {
+            .form-section {
+                padding: 20px;
+            }
+        }
+
+        .section-title {
+            background: linear-gradient(135deg, #1e3a8a, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #1e3a8a;
+        }
+
+        .question-block {
+            margin-bottom: 30px;
+        }
+
+        .question-text {
+            font-size: 1em;
+            color: #202124;
+            margin-bottom: 15px;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .question-text {
+                font-size: 0.95em;
+            }
+        }
+
+        .question-required {
+            color: #d93025;
+            margin-left: 4px;
+        }
+
+        .options-container {
+            margin-left: 8px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            touch-action: manipulation;
+        }
+
+        .option-label:active {
+            transform: scale(0.98);
+        }
+
+        .option-label:hover {
+            background-color: #f8f9fa;
+        }
+
+        .option-label input[type="radio"] {
+            margin-right: 12px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #1e3a8a;
+            flex-shrink: 0;
+        }
+
+        .option-text {
+            flex: 1;
+            color: #202124;
+            font-size: 0.95em;
+            line-height: 1.4;
+        }
+
+        .submit-container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+            text-align: center;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #1e3a8a, #7c3aed);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            font-size: 1em;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            touch-action: manipulation;
+        }
+
+        .submit-btn:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .results-container {
+            display: none;
+            background: white;
+            padding: 40px 30px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .results-container {
+                padding: 30px 20px;
+            }
+        }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .results-score {
+            font-size: 3em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #1e3a8a, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .results-score {
+                font-size: 2.5em;
+            }
+        }
+
+        .results-message {
+            font-size: 1.3em;
+            color: #5f6368;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .results-message {
+                font-size: 1.1em;
+            }
+        }
+
+        .results-details {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .results-details h3 {
+            color: #1e3a8a;
+            margin-bottom: 15px;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 500;
+            color: #202124;
+        }
+
+        .detail-value {
+            color: #5f6368;
+        }
+
+        .correct {
+            color: #0f9d58;
+            font-weight: bold;
+        }
+
+        .incorrect {
+            color: #d93025;
+            font-weight: bold;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+
+        .action-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            touch-action: manipulation;
+        }
+
+        @media (max-width: 768px) {
+            .action-btn {
+                width: 100%;
+            }
+        }
+
+        .action-btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: #1e3a8a;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #5f6368;
+            color: white;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .warning-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .wait-container {
+            display: none;
+            background: white;
+            padding: 40px 30px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .timer-display {
+            background: #e3f2fd;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+        }
+
+        .timer-value {
+            font-size: 3em;
+            font-weight: bold;
+            color: #1e3a8a;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .timer-value {
+                font-size: 2em;
+            }
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #1e3a8a, #7c3aed);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .student-info {
+            background: white;
+            padding: 30px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+        }
+
+        @media (max-width: 768px) {
+            .student-info {
+                padding: 20px;
+            }
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            font-size: 1em;
+            font-family: inherit;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #1e3a8a;
+            box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.1);
+        }
+
+        .input-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #202124;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-header">
+            <h1>🌌 Evaluación: Astrobiología</h1>
+            <p>Ciencias del Espacio y Tecnologías Aplicadas - 4to Año</p>
+            <div class="attempt-info">
+                📊 <span id="attemptDisplay">Intento 1 de 2</span> | ⏱️ 20 minutos entre intentos
+            </div>
+        </div>
+
+        <div class="wait-container" id="waitContainer">
+            <h2 style="color: #1e3a8a; margin-bottom: 20px;">⏳ Límite de intentos alcanzado</h2>
+            <p style="color: #5f6368; font-size: 1.1em; margin-bottom: 20px;">
+                Has completado 2 intentos. Debes esperar 20 minutos antes de realizar otro intento.
+            </p>
+            <div class="timer-display">
+                <p style="color: #5f6368;">Tiempo restante:</p>
+                <div class="timer-value" id="timerValue">20:00</div>
+            </div>
+        </div>
+
+        <div class="student-info" id="studentInfo">
+            <div class="warning-box">
+                <strong>⚠️ Importante:</strong> Completa todos los campos y responde todas las preguntas. Solo tienes 2 intentos con 20 minutos de espera entre ellos.
+            </div>
+            
+            <label class="input-label">Nombre completo <span class="question-required">*</span></label>
+            <input type="text" id="studentName" class="input-field" placeholder="Ej: Juan Pérez" required>
+            
+            <label class="input-label">Correo electrónico <span class="question-required">*</span></label>
+            <input type="email" id="studentEmail" class="input-field" placeholder="Ej: estudiante@example.com" required>
+            
+            <label class="input-label">Grupo (opcional)</label>
+            <input type="text" id="studentGroup" class="input-field" placeholder="Ej: 4A">
+        </div>
+
+        <form id="evaluationForm">
+            <div class="form-section">
+                <h2 class="section-title">🔬 Sección 1: Conceptos Fundamentales</h2>
+                
+                <div class="question-block">
+                    <div class="question-text">1. ¿Qué es la astrobiología? <span class="question-required">*</span></div>
+                    <div class="options-container">
+                        <label class="option-label"><input type="radio" name="q1" value="A" required><span class="option-text">El estudio de las estrellas y galaxias</span></label>
+                        <label class="option-label"><input type="radio" name="q1" value="B"><span class="option-text">El estudio del origen, evolución, distribución y futuro de la vida en el universo</span></label>
+                        <label class="option-label"><input type="radio" name="q1" value="C"><span class="option-text">El estudio de los asteroides y cometas</span></label>
+                        <label class="option-label"><input type="radio" name="q1" value="D"><span class="option-text">El estudio exclusivo de la vida terrestre</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">2. ¿Cuál de las siguientes NO es una teoría sobre el origen de la vida en la Tierra? <span class="question-required">*</span></div>
+                    <div class="options-container">
+                        <label class="option-label"><input type="radio" name="q2" value="A" required><span class="option-text">Teoría de la sopa prebiótica</span></label>
+                        <label class="option-label"><input type="radio" name="q2" value="B"><span class="option-text">Teoría del mundo ARN</span></label>
+                        <label class="option-label"><input type="radio" name="q2" value="C"><span class="option-text">Teoría de la fotosíntesis primaria</span></label>
+                        <label class="option-label"><input type="radio" name="q2" value="D"><span class="option-text">Teoría del metabolismo primero</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">3. ¿Qué demostró el experimento de Miller-Urey? <span class="question-required">*</span></div>
+                    <div class="options-container">
+                        <label class="option-label"><input type="radio" name="q3" value="A" required><span class="option-text">La existencia de vida extraterrestre</span></label>
+                        <label class="option-label"><input type="radio" name="q3" value="B"><span class="option-text">Que se pueden formar moléculas orgánicas a partir de condiciones prebióticas</span></label>
+                        <label class="option-label"><input type="radio" name="q3" value="C"><span class="option-text">La estructura del ADN</span></label>
+                        <label class="option-label"><input type="radio" name="q3" value="D"><span class="option-text">El origen del agua en la Tierra</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">4. ¿Qué son los extremófilos? <span class="question-required">*</span></div>
+                    <div class="options-container">
+                        <label class="option-label"><input type="radio" name="q4" value="A" required><span class="option-text">Organismos que viven solo en temperaturas moderadas</span></label>
+                        <label class="option-label"><input type="radio" name="q4" value="B"><span class="option-text">Organismos que pueden sobrevivir en condiciones extremas</span></label>
+                        <label class="option-label"><input type="radio" name="q4" value="C"><span class="option-text">Aliens de otros planetas</span></label>
+                        <label class="option-label"><input type="radio" name="q4" value="D"><span class="option-text">Plantas adaptadas al desierto</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2 class="section-title">🌍 Sección 2: Zona de Habitabilidad</h2>
+                
+                <div class="question-block">
+                    <div class="question-text">5. La zona de habitabilidad estelar se define como: <span class="question-required">*</span></div>
+                    <div class="options-container">
+                        <label class="option-label"><input type="radio" name="q5" value="A" required><span class="option-text">La región donde solo puede existir agua en estado gaseoso</span></label>
+                        <label class="option-label"><input type="radio" name="q5" value="B"><span class="option-text">La región alrededor de una estrella donde el agua puede existir en estado líquido</span></label>
+                        <label class="option-label"><input type="radio" name="q5" value="C"><span class="option-text">Toda la órbita de cualquier planeta</span></label>
+                        <label class="option-label"><input type="radio" name="q5" value="D"><span class="option-text">La superficie de cualquier luna</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">6. ¿Qué factores determinan la zona habitable de una estrella? <span class="question-required">*</span></div>
+                    <div class="options-container">
+                        <label class="option-label"><input type="radio" name="q6" value="A" required><span class="option-text">Solo la masa de la estrella</span></label>
+                        <label class="option-label"><input type="radio" name="q6" value="B"><span class="option-text">Solo la temperatura de la estrella</span></label>
+                        <label class="option-label"><input type="radio" name="q6" value="C"><span class="option-text">La luminosidad y temperatura de la estrella</span></label>
+                        <label class="option-label"><input type="radio" name="q6" value="D"><span class="option-text">El color de la estrella únicamente</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">7. ¿Cuál es una condición esencial para la vida tal como la conocemos? <span class="question-required">*</span></div>
+                    <div class="options-container">
+                        <label class="option-label"><input type="radio" name="q7" value="A" required><span class="option-text">Oxígeno atmosférico</span></label>
+                        <label class="option-label"><input type="radio" name="q7" value="B"><span class="option-text">Agua líquida</span></label>
+                        <label class="option-label"><input type="radio" name="q7" value="C"><span class="option-text">Luz solar directa</span></label>
+                        <label class="option-label"><input type="radio" name="q7" value="D"><span class="option-text">Gravedad terrestre</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">8. El concepto de 'Goldilocks Zone' se refiere a: <span class="question-required">*</span></div>
+                    <div class="options-container">
+                        <label class="option-label"><input type="radio" name="q8" value="A" required><span class="option-text">Una zona de asteroides</span></label>
+                        <label class="option-label"><input type="radio" name="q8" value="B"><span class="option-text">La zona habitable donde las condiciones son 'ni muy frías, ni muy calientes'</span></label>
+                        <label class="option-label"><input type="radio" name="q8" value="C"><span class="option-text">Una región del espacio interestelar</span></label>
+                        <label class="option-label"><input type="radio" name="q8" value="D"><span class="option-text">El cinturón de Kuiper</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2 class="section-title">🔍 Sección 3: Biomarcadores</h2>
+                
+                <div class="question-block">
+                    <div class="question-text">9. ¿Qué son los biomarcadores? <span class="question-required">*</span></div>
+                    <div class="options-container">
+                        <label class="option-label"><input type="radio" name="q9" value="A" required><span class="option-text">Marcadores genéticos humanos</span></label>
+                        <label class="option-label"><input type="radio" name="q9" value="B"><span class="option-text">Indicadores químicos o físicos que sugieren la presencia de vida</span></label>
+                        <label class="option-label"><input type="radio" name="q9" value="C"><span class="option-text">Marcadores de radiación</span></label>
+                        <label class="option-label"><input type="radio" name="q9" value="D"><span class="option-text">Señales de radio del espacio</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">10. ¿Cuál de estos NO es un biomarcador atmosférico potencial? <span class="question-required">*</span></div>
+                    <div class="options-container">
+                        <label class="option-label"><input type="radio" name="q10" value="A" required><span class="option-text">Oxígeno</span></label>
+                        <label class="option-label"><input type="radio" name="q10" value="B"><span class="option-text">Metano</span></label>
+                        <label class="option-label"><input type="radio" name="q10" value="C"><span class="option-text">Helio</span></label>
+                        <label class="option-label"><input type="radio" name="q10" value="D"><span class="option-text">Ozono</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">11. ¿Qué tipo de organismos terrestres nos ayudan a entender cómo podría ser la vida en otros mundos? <span class="question-required">*</span></div>
+                    <div class="options-container">
+                        <label class="option-label"><input type="radio" name="q11" value="A" required><span class="option-text">Solo los mamíferos</span></label>
+                        <label class="option-label"><input type="radio" name="q11" value="B"><span class="option-text">Los extremófilos</span></label>
+                        <label class="option-label"><input type="radio" name="q11" value="C"><span class="option-text">Solo las plantas</span></label>
+                        <label class="option-label"><input type="radio" name="q11" value="D"><span class="option-text">Solo los insectos</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">12. En astrobiología, ¿por qué es importante estudiar ambientes extremos en la Tierra? <span class="question-required">*</span></div>
+                    <div class="options-container">
+                        <label class="option-label"><input type="radio" name="q12" value="A" required><span class="option-text">Para encontrar nuevas especies de plantas</span></label>
+                        <label class="option-label"><input type="radio" name="q12" value="B"><span class="option-text">Para entender los límites de la vida y donde podría existir en otros mundos</span></label>
+                        <label class="option-label"><input type="radio" name="q12" value="C"><span class="option-text">Solo por curiosidad científica</span></label>
+                        <label class="option-label"><input type="radio" name="q12" value="D"><span class="option-text">Para desarrollar turismo espacial</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2 class="section-title">🪐 Sección 4: Sistema Solar</h2>
+                
+                <div class="question-block">
+                    <div class="question-text">13. ¿Cuál de estas lunas tiene un océano subsuperficial que la hace candidata para buscar vida? <span class="question-required">*</span></div>
+                    <div class="options-container">
+                        <label class="option-label"><input type="radio" name="q13" value="A" required><span class="option-text">La Luna (de la Tierra)</span></label>
+                        <label class="option-label"><input type="radio" name="q13" value="B"><span class="option-text">Fobos</span></label>
+                        <label class="option-label"><input type="radio" name="q13" value="C"><span class="option-text">Europa</span></label>
+                        <label class="option-label"><input type="radio" name="q13" value="D"><span class="option-text">Deimos</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">14. ¿Qué luna de Saturno tiene una atmósfera densa y lagos de hidrocarburos? <span class="question-required">*</span></div>
+                    <div class="options-container">
+                        <label class="option-label"><input type="radio" name="q14" value="A" required><span class="option-text">Encélado</span></label>
+                        <label class="option-label"><input type="radio" name="q14" value="B"><span class="option-text">Titán</span></label>
+                        <label class="option-label"><input type="radio" name="q14" value="C"><span class="option-text">Mimas</span></label>
+                        <label class="option-label"><input type="radio" name="q14" value="D"><span class="option-text">Rea</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">15. ¿Por qué Marte es un objetivo importante en la búsqueda de vida? <span class="question-required">*</span></div>
+                    <div class="options-container">
+                        <label class="option-label"><input type="radio" name="q15" value="A" required><span class="option-text">Porque tiene vida actualmente en su superficie</span></label>
+                        <label class="option-label"><input type="radio" name="q15" value="B"><span class="option-text">Porque hay evidencias de que tuvo agua líquida en el pasado</span></label>
+                        <label class="option-label"><input type="radio" name="q15" value="C"><span class="option-text">Porque está más cerca del Sol</span></label>
+                        <label class="option-label"><input type="radio" name="q15" value="D"><span class="option-text">Porque tiene anillos</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">16. ¿Qué es el criovolcanismo en Encélado? <span class="question-required">*</span></div>
+                    <div class="options-container">
+                        <label class="option-label"><input type="radio" name="q16" value="A" required><span class="option-text">Volcanes de lava tradicionales</span></label>
+                        <label class="option-label"><input type="radio" name="q16" value="B"><span class="option-text">Erupciones de agua y hielo desde el interior</span></label>
+                        <label class="option-label"><input type="radio" name="q16" value="C"><span class="option-text">Tormentas de polvo</span></label>
+                        <label class="option-label"><input type="radio" name="q16" value="D"><span class="option-text">Terremotos</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2 class="section-title">🚀 Sección 5: Teorías y Misiones</h2>
+                
+                <div class="question-block">
+                    <div class="question-text">17. La teoría de la panspermia propone que: <span class="question-required">*</span></div>
+                    <div class="options-container">
+                        <label class="option-label"><input type="radio" name="q17" value="A" required><span class="option-text">La vida se originó espontáneamente en la Tierra</span></label>
+                        <label class="option-label"><input type="radio" name="q17" value="B"><span class="option-text">La vida puede distribuirse por el universo mediante cometas y meteoritos</span></label>
+                        <label class="option-label"><input type="radio" name="q17" value="C"><span class="option-text">La vida solo existe en la Tierra</span></label>
+                        <label class="option-label"><input type="radio" name="q17" value="D"><span class="option-text">La vida surgió en los océanos terrestres</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">18. ¿Qué misión espacial aterrizó en el cometa 67P/Churyumov-Gerasimenko? <span class="question-required">*</span></div>
+                    <div class="options-container">
+                        <label class="option-label"><input type="radio" name="q18" value="A" required><span class="option-text">Voyager</span></label>
+                        <label class="option-label"><input type="radio" name="q18" value="B"><span class="option-text">Rosetta/Philae</span></label>
+                        <label class="option-label"><input type="radio" name="q18" value="C"><span class="option-text">Cassini</span></label>
+                        <label class="option-label"><input type="radio" name="q18" value="D"><span class="option-text">New Horizons</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">19. ¿Qué características de una estrella afectan la habitabilidad de sus planetas? <span class="question-required">*</span></div>
+                    <div class="options-container">
+                        <label class="option-label"><input type="radio" name="q19" value="A" required><span class="option-text">Solo su color</span></label>
+                        <label class="option-label"><input type="radio" name="q19" value="B"><span class="option-text">Su masa, luminosidad, tipo espectral y actividad</span></label>
+                        <label class="option-label"><input type="radio" name="q19" value="C"><span class="option-text">Solo su edad</span></label>
+                        <label class="option-label"><input type="radio" name="q19" value="D"><span class="option-text">Solo su distancia a la Tierra</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">20. ¿Cuál sería una implicación filosófica del descubrimiento de vida extraterrestre? <span class="question-required">*</span></div>
+                    <div class="options-container">
+                        <label class="option-label"><input type="radio" name="q20" value="A" required><span class="option-text">No tendría ninguna implicación</span></label>
+                        <label class="option-label"><input type="radio" name="q20" value="B"><span class="option-text">Solo afectaría a los astrónomos</span></label>
+                        <label class="option-label"><input type="radio" name="q20" value="C"><span class="option-text">Cambiaría nuestra comprensión sobre nuestro lugar en el universo</span></label>
+                        <label class="option-label"><input type="radio" name="q20" value="D"><span class="option-text">Solo sería importante para la ciencia ficción</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="submit-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+                <p style="color: #5f6368; margin-bottom: 20px;" id="progressText">Completa todas las preguntas para enviar</p>
+                <button type="submit" class="submit-btn" id="submitBtn">📤 Enviar Evaluación</button>
+            </div>
+        </form>
+
+        <div class="results-container" id="resultsContainer">
+            <div class="results-header">
+                <div class="results-score" id="scoreDisplay">0%</div>
+                <div class="results-message" id="resultsMessage">¡Evaluación completada!</div>
+            </div>
+
+            <div class="results-details">
+                <h3>📊 Resumen Detallado</h3>
+                <div class="detail-item">
+                    <span class="detail-label">Total de preguntas:</span>
+                    <span class="detail-value">20</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Respuestas correctas:</span>
+                    <span class="detail-value correct" id="correctCount">0</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Respuestas incorrectas:</span>
+                    <span class="detail-value incorrect" id="incorrectCount">0</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Porcentaje de aciertos:</span>
+                    <span class="detail-value" id="percentageDisplay">0%</span>
+                </div>
+            </div>
+
+            <div class="results-details">
+                <h3>📝 Datos del Estudiante</h3>
+                <div class="detail-item">
+                    <span class="detail-label">Nombre:</span>
+                    <span class="detail-value" id="studentNameDisplay">-</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Correo:</span>
+                    <span class="detail-value" id="studentEmailDisplay">-</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Grupo:</span>
+                    <span class="detail-value" id="studentGroupDisplay">-</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Intento:</span>
+                    <span class="detail-value" id="attemptNumberDisplay">-</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Fecha y hora:</span>
+                    <span class="detail-value" id="timestampDisplay">-</span>
+                </div>
+            </div>
+
+            <div class="results-details" id="sectionResults">
+                <h3>📋 Resultados por Sección</h3>
+            </div>
+
+            <div class="action-buttons">
+                <button class="action-btn btn-primary" onclick="downloadResults()">📥 Descargar Resultados</button>
+                <button class="action-btn btn-secondary" onclick="copyResults()">📋 Copiar al Portapapeles</button>
+                <button class="action-btn btn-secondary" id="retryBtn" onclick="retryQuiz()">🔄 Realizar Otro Intento</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const correctAnswers = {
+            q1: 'B', q2: 'C', q3: 'B', q4: 'B', q5: 'B',
+            q6: 'C', q7: 'B', q8: 'B', q9: 'B', q10: 'C',
+            q11: 'B', q12: 'B', q13: 'C', q14: 'B', q15: 'B',
+            q16: 'B', q17: 'B', q18: 'B', q19: 'B', q20: 'C'
+        };
+
+        const sections = {
+            'Conceptos Fundamentales': [1, 2, 3, 4],
+            'Zona de Habitabilidad': [5, 6, 7, 8],
+            'Biomarcadores': [9, 10, 11, 12],
+            'Sistema Solar': [13, 14, 15, 16],
+            'Teorías y Misiones': [17, 18, 19, 20]
+        };
+
+        let attempts = 0;
+        let lastAttemptTime = null;
+        let timerInterval = null;
+
+        function loadData() {
+            const storedAttempts = localStorage.getItem('astrobiologyAttempts');
+            const storedLastAttempt = localStorage.getItem('astrobiologyLastAttempt');
+            
+            if (storedAttempts) {
+                attempts = parseInt(storedAttempts);
+            }
+            if (storedLastAttempt) {
+                lastAttemptTime = parseInt(storedLastAttempt);
+            }
+
+            updateAttemptDisplay();
+            checkWaitStatus();
+        }
+
+        function updateAttemptDisplay() {
+            document.getElementById('attemptDisplay').textContent = `Intento ${attempts + 1} de 2`;
+        }
+
+        function checkWaitStatus() {
+            if (attempts >= 2 && lastAttemptTime) {
+                const now = Date.now();
+                const timeDiff = 20 * 60 * 1000 - (now - lastAttemptTime);
+                
+                if (timeDiff > 0) {
+                    showWaitView();
+                    startTimer(timeDiff);
+                } else {
+                    resetAttempts();
+                }
+            }
+        }
+
+        function showWaitView() {
+            document.getElementById('studentInfo').style.display = 'none';
+            document.getElementById('evaluationForm').style.display = 'none';
+            document.getElementById('waitContainer').style.display = 'block';
+        }
+
+        function startTimer(initialTime) {
+            let timeRemaining = initialTime;
+
+            timerInterval = setInterval(() => {
+                timeRemaining -= 1000;
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    resetAttempts();
+                    location.reload();
+                } else {
+                    updateTimerDisplay(timeRemaining);
+                }
+            }, 1000);
+
+            updateTimerDisplay(timeRemaining);
+        }
+
+        function updateTimerDisplay(ms) {
+            const minutes = Math.floor(ms / 60000);
+            const seconds = Math.floor((ms % 60000) / 1000);
+            document.getElementById('timerValue').textContent = 
+                `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function resetAttempts() {
+            localStorage.removeItem('astrobiologyAttempts');
+            localStorage.removeItem('astrobiologyLastAttempt');
+            attempts = 0;
+            lastAttemptTime = null;
+        }
+
+        function updateProgress() {
+            const form = document.getElementById('evaluationForm');
+            const totalQuestions = 20;
+            let answered = 0;
+
+            for (let i = 1; i <= totalQuestions; i++) {
+                const question = form.querySelector(`input[name="q${i}"]:checked`);
+                if (question) answered++;
+            }
+
+            const percentage = (answered / totalQuestions) * 100;
+            document.getElementById('progressBar').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = 
+                `${answered} de ${totalQuestions} preguntas respondidas (${Math.round(percentage)}%)`;
+            
+            document.getElementById('submitBtn').disabled = answered < totalQuestions;
+        }
+
+        document.querySelectorAll('input[type="radio"]').forEach(input => {
+            input.addEventListener('change', updateProgress);
+        });
+
+        document.getElementById('evaluationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const studentName = document.getElementById('studentName').value.trim();
+            const studentEmail = document.getElementById('studentEmail').value.trim();
+
+            if (!studentName || !studentEmail) {
+                alert('Por favor, completa tu nombre y correo electrónico.');
+                window.scrollTo(0, 0);
+                return;
+            }
+
+            let correct = 0;
+            let incorrect = 0;
+            const sectionScores = {};
+
+            Object.keys(sections).forEach(section => {
+                sectionScores[section] = { correct: 0, total: sections[section].length };
+            });
+
+            for (let i = 1; i <= 20; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selected) {
+                    if (selected.value === correctAnswers[`q${i}`]) {
+                        correct++;
+                        Object.keys(sections).forEach(section => {
+                            if (sections[section].includes(i)) {
+                                sectionScores[section].correct++;
+                            }
+                        });
+                    } else {
+                        incorrect++;
+                    }
+                }
+            }
+
+            const percentage = Math.round((correct / 20) * 100);
+
+            attempts++;
+            lastAttemptTime = Date.now();
+            localStorage.setItem('astrobiologyAttempts', attempts.toString());
+            localStorage.setItem('astrobiologyLastAttempt', lastAttemptTime.toString());
+
+            document.getElementById('evaluationForm').style.display = 'none';
+            document.getElementById('studentInfo').style.display = 'none';
+            document.getElementById('resultsContainer').style.display = 'block';
+
+            document.getElementById('scoreDisplay').textContent = percentage + '%';
+            document.getElementById('correctCount').textContent = correct;
+            document.getElementById('incorrectCount').textContent = incorrect;
+            document.getElementById('percentageDisplay').textContent = percentage + '%';
+
+            let message = '';
+            if (percentage >= 90) message = '¡Excelente! Dominio sobresaliente 🏆';
+            else if (percentage >= 80) message = '¡Muy bien! Buen dominio del tema 🎉';
+            else if (percentage >= 70) message = 'Bien. Conocimiento aceptable ✅';
+            else if (percentage >= 60) message = 'Aprobado. Revisa algunos conceptos 📚';
+            else message = 'Necesitas repasar los contenidos 📖';
+
+            document.getElementById('resultsMessage').textContent = message;
+
+            document.getElementById('studentNameDisplay').textContent = studentName;
+            document.getElementById('studentEmailDisplay').textContent = studentEmail;
+            document.getElementById('studentGroupDisplay').textContent = 
+                document.getElementById('studentGroup').value.trim() || 'No especificado';
+            document.getElementById('attemptNumberDisplay').textContent = `${attempts} de 2`;
+            document.getElementById('timestampDisplay').textContent = 
+                new Date().toLocaleString('es-ES', { 
+                    dateStyle: 'full', 
+                    timeStyle: 'short' 
+                });
+
+            const sectionResultsDiv = document.getElementById('sectionResults');
+            Object.keys(sectionScores).forEach(section => {
+                const score = sectionScores[section];
+                const sectionPercentage = Math.round((score.correct / score.total) * 100);
+                const div = document.createElement('div');
+                div.className = 'detail-item';
+                div.innerHTML = `
+                    <span class="detail-label">${section}:</span>
+                    <span class="detail-value">${score.correct}/${score.total} (${sectionPercentage}%)</span>
+                `;
+                sectionResultsDiv.appendChild(div);
+            });
+
+            if (attempts >= 2) {
+                document.getElementById('retryBtn').style.display = 'none';
+            }
+
+            window.scrollTo(0, 0);
+        });
+
+        function downloadResults() {
+            const name = document.getElementById('studentNameDisplay').textContent;
+            const email = document.getElementById('studentEmailDisplay').textContent;
+            const group = document.getElementById('studentGroupDisplay').textContent;
+            const attemptNum = document.getElementById('attemptNumberDisplay').textContent;
+            const timestamp = document.getElementById('timestampDisplay').textContent;
+            const correct = document.getElementById('correctCount').textContent;
+            const percentage = document.getElementById('percentageDisplay').textContent;
+
+            const content = `EVALUACIÓN - ASTROBIOLOGÍA
+Ciencias del Espacio y Tecnologías Aplicadas - 4to Año
+
+==========================================
+DATOS DEL ESTUDIANTE
+==========================================
+Nombre: ${name}
+Correo: ${email}
+Grupo: ${group}
+Intento: ${attemptNum}
+Fecha y hora: ${timestamp}
+
+==========================================
+RESULTADOS
+==========================================
+Total de preguntas: 20
+Respuestas correctas: ${correct}
+Respuestas incorrectas: ${20 - parseInt(correct)}
+Porcentaje de aciertos: ${percentage}
+
+Calificación: ${document.getElementById('resultsMessage').textContent}
+
+==========================================
+Generado por Sistema de Evaluación`;
+
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Evaluacion_Astrobiologia_${name.replace(/\s+/g, '_')}_${Date.now()}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+
+        function copyResults() {
+            const name = document.getElementById('studentNameDisplay').textContent;
+            const email = document.getElementById('studentEmailDisplay').textContent;
+            const correct = document.getElementById('correctCount').textContent;
+            const percentage = document.getElementById('percentageDisplay').textContent;
+
+            const text = `Estudiante: ${name}\nCorreo: ${email}\nResultado: ${correct}/20 (${percentage})\n${document.getElementById('resultsMessage').textContent}`;
+
+            navigator.clipboard.writeText(text).then(() => {
+                alert('✅ Resultados copiados al portapapeles');
+            });
+        }
+
+        function retryQuiz() {
+            location.reload();
+        }
+
+        loadData();
+        updateProgress();
+    </script>
+</body>
+</html>
